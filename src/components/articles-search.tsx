@@ -7,7 +7,7 @@ import { Search } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "@/components/locale-link";
 import { SharedElement } from "@/components/page-transition";
-import { articleCover, articles as currentArticles, departments, type Article } from "@/lib/site-data";
+import { articles as currentArticles, departments, type Article } from "@/lib/site-data";
 import { useLanguage, useT } from "@/lib/language";
 
 // The search box, department chips and article grid. Lists the current
@@ -26,18 +26,15 @@ export function ArticlesSearch({
   const { language } = useLanguage();
   const filterDepts = departments.filter((d) => articles.some((a) => a.department === d.slug));
 
-  const titleOf = (a: (typeof articles)[number]) =>
-    t(`article.${a.slug}.title`, a.title);
-
   const results = useMemo(() => {
     return articles.filter((a) => {
-      const matchesQuery = t(`article.${a.slug}.title`, a.title)
+      const matchesQuery = a.title
         .toLowerCase()
         .includes(query.trim().toLowerCase());
       const matchesDept = !deptFilter || a.department === deptFilter;
       return matchesQuery && matchesDept;
     });
-  }, [articles, query, deptFilter, t]);
+  }, [articles, query, deptFilter]);
 
   const deptLabel = (slug: string) => {
     const dept = departments.find((d) => d.slug === slug);
@@ -101,7 +98,7 @@ export function ArticlesSearch({
                 <SharedElement name={`article-cover-${a.slug}`}>
                   <div className="relative aspect-[1080/1130] w-full overflow-hidden bg-brand-navy">
                     <Image
-                      src={articleCover(a, language)}
+                      src={a.image}
                       alt=""
                       fill
                       className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
@@ -118,7 +115,7 @@ export function ArticlesSearch({
                     {formatDate(a.date)}
                   </p>
                   <p className="mt-1 text-sm font-medium">
-                    <span className="link-underline">{titleOf(a)}</span>
+                    <span className="link-underline">{a.title}</span>
                   </p>
                 </div>
               </Link>

@@ -11,7 +11,6 @@ import { Reveal } from "@/components/motion-primitives";
 import { SharedElement } from "@/components/page-transition";
 import {
   archivedArticles,
-  articleCover,
   articles,
   departments,
   memberFaceCenter,
@@ -76,7 +75,7 @@ function useSwayFocus() {
 export function ArticleContent({ article }: { article: Article }) {
   const t = useT();
   const { language } = useLanguage();
-  const title = t(`article.${article.slug}.title`, article.title);
+  const title = article.title;
   const summary = article.summary ? t(`article.${article.slug}.summary`, article.summary) : null;
   const embed = swayEmbedUrl(article.url);
   const dept = article.department ? departments.find((d) => d.slug === article.department) : null;
@@ -117,7 +116,7 @@ export function ArticleContent({ article }: { article: Article }) {
               <SharedElement name={`article-cover-${article.slug}`}>
                 <div className="relative aspect-[1080/1130] w-full max-w-xs overflow-hidden rounded-lg bg-brand-navy shadow-sm md:max-w-none">
                   <Image
-                    src={articleCover(article, language)}
+                    src={article.image}
                     alt=""
                     fill
                     priority
@@ -317,7 +316,7 @@ export function ArticleContent({ article }: { article: Article }) {
                     className="group flex items-baseline justify-between gap-6 py-4"
                   >
                     <span className="font-medium link-underline">
-                      {t(`article.${a.slug}.title`, a.title)}
+                      {a.title}
                     </span>
                     <span className="shrink-0 text-sm text-muted-foreground">
                       {formatArticleDate(a.date, language)}

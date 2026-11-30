@@ -524,11 +524,10 @@ export const publicationSeries: PublicationSeries[] = [
 // department — and single-image posts (`post`) from a department, shown
 // in full on the article's own page in the visitor's language. Sway dates
 // are the real launch dates the user gave (day/month, year inferred as
-// 2026 — the most recent occurrence, unconfirmed). `title` is an English
-// translation of the real published Portuguese title (in translations-pt.ts
-// under `article.<slug>.title`), same convention as every other piece of
-// copy on the site — the destination Sway presentation itself stays in
-// Portuguese regardless of which title language the visitor is reading.
+// 2026 — the most recent occurrence, unconfirmed). `title` and `image` are
+// in English in both languages of the site: article titles and covers are
+// never translated (the summary still is). The destination Sway
+// presentation itself stays in Portuguese.
 export type Article = {
   slug: string;
   title: string;
@@ -543,9 +542,9 @@ export type Article = {
   // was published in, noted on the page for visitors reading the other one.
   pdf?: string;
   pdfLanguage?: "en" | "pt";
-  // Cover: the series' official cover image — one per language when the
-  // cover carries text, or a single image for the older Sway covers.
-  image: string | { en: string; pt: string };
+  // Cover: the series' official cover image, the English one, shown in
+  // both languages (like the title).
+  image: string;
   // One- or two-sentence abstract, shown on the article's own page and in
   // its share preview. English here; Portuguese under article.<slug>.summary
   // in translations-pt.ts. Leave undefined rather than guessing.
@@ -565,12 +564,6 @@ export function swayEmbedUrl(url: string | undefined) {
   return id ? `https://sway.cloud.microsoft/s/${id}/embed` : null;
 }
 
-// The cover in the visitor's language.
-export function articleCover(article: Article, language: string) {
-  const { image } = article;
-  return typeof image === "string" ? image : language === "pt" ? image.pt : image.en;
-}
-
 const allArticles: Article[] = ([
   {
     // Investments Department weekly report, published as a PDF in English.
@@ -580,10 +573,7 @@ const allArticles: Article[] = ([
     date: "2026-11-27",
     pdf: "/articles/markets-overview-4-2026-11-27.pdf",
     pdfLanguage: "en",
-    image: {
-      en: "/articles/rubrica-markets-overview-4-en.png",
-      pt: "/articles/rubrica-markets-overview-4-pt.png",
-    },
+    image: "/articles/rubrica-markets-overview-4-en.png",
     // From the report's own headline.
     summary: "Stocks and commodities rebound as rates and the dollar hold firm: the week in capital markets.",
     authors: ["José Seixas da Fonseca"],
@@ -595,10 +585,7 @@ const allArticles: Article[] = ([
     date: "2026-11-20",
     pdf: "/articles/markets-overview-3-2026-11-20.pdf",
     pdfLanguage: "en",
-    image: {
-      en: "/articles/rubrica-markets-overview-3-en.png",
-      pt: "/articles/rubrica-markets-overview-3-pt.png",
-    },
+    image: "/articles/rubrica-markets-overview-3-en.png",
     // From the report's own headline.
     summary: "An AI sell-off hammers global equities as Treasuries rally, the dollar strengthens and commodities slide: the week in capital markets.",
     authors: ["José Seixas da Fonseca", "Bernardo Barata", "José Faria"],
@@ -610,10 +597,7 @@ const allArticles: Article[] = ([
     date: "2026-11-13",
     pdf: "/articles/markets-overview-2-2026-11-13.pdf",
     pdfLanguage: "en",
-    image: {
-      en: "/articles/rubrica-markets-overview-2-en.png",
-      pt: "/articles/rubrica-markets-overview-2-pt.png",
-    },
+    image: "/articles/rubrica-markets-overview-2-en.png",
     // From the report's own headline.
     summary: "Bond yields surge as the Nvidia CEO scandal rattles markets: the week in capital markets.",
     authors: ["José Seixas da Fonseca", "Miguel Maria"],
@@ -625,10 +609,7 @@ const allArticles: Article[] = ([
     date: "2026-11-06",
     pdf: "/articles/markets-overview-1-2026-11-06.pdf",
     pdfLanguage: "en",
-    image: {
-      en: "/articles/rubrica-markets-overview-1-en.png",
-      pt: "/articles/rubrica-markets-overview-1-pt.png",
-    },
+    image: "/articles/rubrica-markets-overview-1-en.png",
     // From the report's own headline.
     summary: "An AI rout sinks the Nasdaq 100 4.9% after the US midterms: the week in capital markets.",
     authors: ["Rodrigo Devesa"],
@@ -647,10 +628,7 @@ const allArticles: Article[] = ([
     },
     postAlt:
       "Bar chart of the monthly amount needed to save €1,000, by timeframe in months, excluding interest: €500 over 2 months, €250 over 4, €100 over 10, €83.33 over 12 (highlighted), €41.70 over 24 and €27.80 over 36.",
-    image: {
-      en: "/articles/rubrica-poupar-1000-en.png",
-      pt: "/articles/rubrica-poupar-1000-pt.png",
-    },
+    image: "/articles/rubrica-poupar-1000-en.png",
     // From the post's own text.
     summary:
       "The longer the timeframe, the smaller the monthly effort. An amount and a deadline (a SMART goal) turn \"I want to save\" into a concrete plan.",
@@ -665,10 +643,7 @@ const allArticles: Article[] = ([
     date: "2026-10-29",
     pdf: "/articles/ecb-whats-new-2026-10-29-en.pdf",
     pdfLanguage: "en",
-    image: {
-      en: "/articles/rubrica-ecb-whats-new-en.png",
-      pt: "/articles/rubrica-ecb-whats-new-pt.png",
-    },
+    image: "/articles/rubrica-ecb-whats-new-en.png",
     // From the carousel's own text.
     summary:
       "The ECB kept its three key interest rates unchanged, with the deposit facility rate at 2.50%. What came out of the latest Governing Council meeting.",
@@ -686,10 +661,7 @@ const allArticles: Article[] = ([
     },
     postAlt:
       "Line chart, base 100 = 2019 (source: PORDATA). Food prices reach 129 in 2023 against 121 for wages, an 8-point gap. By 2024 they stand at 132 against 131.",
-    image: {
-      en: "/articles/rubrica-financas-pessoais-en.png",
-      pt: "/articles/rubrica-financas-pessoais-pt.png",
-    },
+    image: "/articles/rubrica-financas-pessoais-en.png",
     // From the post's own caption.
     summary:
       "In 2022 and 2023, food prices rose faster than wages. By 2024 the gap had almost disappeared, but the impact was already being felt in people's wallets.",

@@ -7,7 +7,7 @@ import { Link } from "@/components/locale-link";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion-primitives";
 import { SharedElement } from "@/components/page-transition";
 import { formatArticleDate } from "@/app/[lang]/articles/[slug]/article-content";
-import { articleCover, articles, departments, type Article } from "@/lib/site-data";
+import { articles, departments, type Article } from "@/lib/site-data";
 import { useLanguage, useT } from "@/lib/language";
 
 // The home page's window onto the articles: the three newest, side by side
@@ -66,7 +66,7 @@ function ArticleCard({ article }: { article: Article }) {
   const t = useT();
   const { language } = useLanguage();
   const dept = article.department ? departments.find((d) => d.slug === article.department) : null;
-  const title = t(`article.${article.slug}.title`, article.title);
+  const title = article.title;
   const summary = article.summary ? t(`article.${article.slug}.summary`, article.summary) : null;
   const label = dept
     ? t(`dept.${dept.slug}.short`, dept.name.replace(/ Department$/, ""))
@@ -77,7 +77,7 @@ function ArticleCard({ article }: { article: Article }) {
       <SharedElement name={`article-cover-${article.slug}`}>
         <div className="relative aspect-[1080/1130] w-full overflow-hidden rounded-xl bg-brand-navy shadow-sm transition-shadow duration-300 group-hover:shadow-lg">
           <Image
-            src={articleCover(article, language)}
+            src={article.image}
             alt=""
             fill
             className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"

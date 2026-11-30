@@ -2,9 +2,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
 import { PageTransition } from "@/components/page-transition";
-import { translate } from "@/lib/i18n";
 import { absoluteUrl, langFrom, pageMetadata } from "@/lib/seo";
-import { articleCover, everyArticle } from "@/lib/site-data";
+import { everyArticle } from "@/lib/site-data";
 import { ArticleContent } from "./article-content";
 
 type Props = PageProps<"/[lang]/articles/[slug]">;
@@ -19,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = langFrom(raw);
   const article = everyArticle.find((a) => a.slug === slug);
   if (!article) return {};
-  const title = translate(lang, `article.${slug}.title`, article.title);
+  const title = article.title;
   const base = pageMetadata(lang, `/articles/${slug}`, {
     title,
     descriptionKey: `article.${slug}.summary`,
@@ -32,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ...base.openGraph,
       type: "article",
       publishedTime: article.date,
-      images: [{ url: absoluteUrl(article.post?.[lang] ?? articleCover(article, lang)) }],
+      images: [{ url: absoluteUrl(article.post?.[lang] ?? article.image) }],
     },
   };
 }
