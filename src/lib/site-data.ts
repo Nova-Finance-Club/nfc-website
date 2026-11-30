@@ -647,6 +647,7 @@ const allArticles: Article[] = ([
     // From the carousel's own text.
     summary:
       "The ECB kept its three key interest rates unchanged, with the deposit facility rate at 2.50%. What came out of the latest Governing Council meeting.",
+    authors: ["Isabel Monteiro"],
   },
   {
     // Personal Finance chart post, published in PT and EN. The date is the
