@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { MotionRoot } from "@/components/motion-primitives";
 import { LanguageProvider } from "@/lib/language";
 import { htmlLang, isLanguage, languages, translate } from "@/lib/i18n";
-import { languageAlternates } from "@/lib/seo";
+import { SITE_DESCRIPTION, SITE_TITLE, languageAlternates } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-data";
 import { libreBaskerville } from "@/lib/fonts";
 
@@ -24,12 +24,12 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const description = translate(
     lang,
     "meta.site.description",
-    "Nova Finance Club (NFC) is the student-run finance club of NOVA School of Science and Technology (NOVA FCT): a virtual investment fund, quantitative finance projects, market analysis and events."
+    SITE_DESCRIPTION
   );
   return {
     metadataBase: new URL(siteConfig.url),
     title: {
-      default: `${siteConfig.name} (${siteConfig.shortName}) — ${siteConfig.institution}`,
+      default: translate(lang, "meta.site.title", SITE_TITLE),
       template: `%s — ${siteConfig.name}`,
     },
     description,

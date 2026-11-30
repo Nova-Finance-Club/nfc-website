@@ -9,9 +9,11 @@
 // refer to it by @id instead of repeating it.
 
 import { localizePath, translate, type Language } from "@/lib/i18n";
-import { absoluteUrl } from "@/lib/seo";
+import { SITE_DESCRIPTION, absoluteUrl } from "@/lib/seo";
 import {
+  alumniTerms,
   departments,
+  governanceUnits,
   joinFaqs,
   memberLinkedIn,
   missionStatement,
@@ -170,11 +172,7 @@ export function website(lang: Language): Node {
     url: absoluteUrl("/"),
     inLanguage: ["en", "pt-PT"],
     publisher: { "@id": ORGANIZATION_ID },
-    description: translate(
-      lang,
-      "meta.site.description",
-      "Nova Finance Club (NFC) is the student-run finance club of NOVA School of Science and Technology (NOVA FCT): a virtual investment fund, quantitative finance projects, market analysis and events."
-    ),
+    description: translate(lang, "meta.site.description", SITE_DESCRIPTION),
   };
 }
 
@@ -299,6 +297,80 @@ export function joinFaq(lang: Language): Node {
       acceptedAnswer: { "@type": "Answer", text: translate(lang, `join.faq.${i}.a`, f.a, vars) },
     })),
   };
+}
+
+/** A plain page of the site, about the club. */
+export function webPage(lang: Language, path: string, name: string, description: string, extra: Node = {}): Node {
+  return {
+    "@type": "WebPage",
+    url: pageUrl(lang, path),
+    name,
+    description,
+    inLanguage: inLanguage(lang),
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORGANIZATION_ID },
+    publisher: { "@id": ORGANIZATION_ID },
+    ...extra,
+  };
+}
+
+/** The Departments page: governance bodies and departments, each with its own page. */
+export function unitList(lang: Language, name: string, description: string): Node {
+  const units = [...governanceUnits, ...departments];
+  return {
+    ...webPage(lang, "/departments", name, description),
+    "@type": "CollectionPage",
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: units.length,
+      itemListElement: units.map((u, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: u.name,
+        url: pageUrl(lang, `/departments/${u.slug}`),
+      })),
+    },
+  };
+}
+
+/** The NFC Fund page. A simulated portfolio, so deliberately not an InvestmentFund. */
+export function fundPage(lang: Language, name: string, description: string): Node {
+  const investment = departments.find((d) => d.slug === "investment");
+  return webPage(lang, "/fund", name, description, {
+    ...(investment ? { author: { "@id": departmentId(investment.slug) } } : {}),
+    keywords: lang === "pt" ? "fundo de investimento virtual, portefólio simulado, S&P 500" : "virtual investment fund, simulated portfolio, S&P 500",
+  });
+}
+
+/** The Partners page, written for companies. */
+export function partnersPage(lang: Language, name: string, description: string): Node {
+  return webPage(lang, "/partners", name, description, {
+    audience: { "@type": "BusinessAudience", name: lang === "pt" ? "Empresas" : "Companies" },
+  });
+}
+
+/** Past elected leadership, term by term, as roles in the club (year-only dates, as the page shows). */
+export function alumniPage(lang: Language, name: string, description: string): Node {
+  const roles = alumniTerms.flatMap((term) =>
+    term.groups.flatMap((g) => {
+      // People sit either directly in a group (Board) or in its subgroups (General Council).
+      const seats = [
+        ...(g.people ?? []).map((p) => ({ p, body: g.title })),
+        ...(g.subgroups ?? []).flatMap((sg) => sg.people.map((p) => ({ p, body: sg.title }))),
+      ];
+      return seats.map(({ p, body }) => ({
+        "@type": "OrganizationRole",
+        // Coordinators' "role" is their department ("Investments").
+        roleName: g.title === "Coordinators" ? `Coordinator, ${p.role}` : `${body}: ${p.role}`,
+        startDate: String(term.year),
+        description: `${term.season} ${term.year}`,
+        member: person(p.name),
+      }));
+    })
+  );
+  return webPage(lang, "/alumni", name, description, {
+    mainEntity: { "@type": "Organization", "@id": ORGANIZATION_ID, name: siteConfig.name, member: roles },
+  });
 }
 
 /** Wraps nodes in one @graph document. */

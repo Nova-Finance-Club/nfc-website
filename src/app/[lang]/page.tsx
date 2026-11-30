@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { PageTransition } from "@/components/page-transition";
 import { getFundPerformance } from "@/lib/fund-performance";
-import { langFrom, pageMetadata } from "@/lib/seo";
+import { SITE_DESCRIPTION, langFrom, pageMetadata } from "@/lib/seo";
 import { graph, organization, website } from "@/lib/structured-data";
 import { HomeContent } from "./home-content";
 
@@ -11,8 +11,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   const lang = langFrom((await params).lang);
   return pageMetadata(lang, "/", {
     descriptionKey: "meta.site.description",
-    description:
-      "Nova Finance Club (NFC) is the student-run finance club of NOVA School of Science and Technology (NOVA FCT): a virtual investment fund, quantitative finance projects, market analysis and events.",
+    description: SITE_DESCRIPTION,
   });
 }
 

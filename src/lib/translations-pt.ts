@@ -288,7 +288,8 @@ export const pt: Record<string, string> = {
   "contact.opensEmailApp": "Abre a tua aplicação de email, endereçada a {email}.",
 
   // --- Added with the /pt routes, Partners page and Join/Fund rework ---
-  "meta.site.description": "O Nova Finance Club (NFC) é o clube de finanças dos estudantes da NOVA School of Science and Technology (NOVA FCT): um fundo de investimento virtual, projetos de finanças quantitativas, análise de mercado e eventos.",
+  "meta.site.title": "Nova Finance Club — Clube de Finanças da NOVA FCT, Lisboa",
+  "meta.site.description": "O clube de finanças dos estudantes da NOVA FCT, Universidade NOVA de Lisboa: fundo de investimento virtual, finanças quantitativas, mercados e eventos.",
   "meta.about.title": "Sobre Nós",
   "meta.about.description": "Como nasceu o Nova Finance Club, para que serve e quem são os seus membros: {memberCount} estudantes de {distinctBackgrounds} cursos da NOVA FCT.",
   "meta.alumni.title": "Alumni",
@@ -299,7 +300,7 @@ export const pt: Record<string, string> = {
   "meta.departments.description": "Os órgãos sociais do Nova Finance Club e os seus quatro departamentos: Investimentos, Quantitative Trading, Finanças Pessoais, e Eventos e Relações Externas.",
   "meta.fund.description": "O NFC Fund: o portefólio simulado do Departamento de Investimentos, com o S&P 500 como benchmark e relatórios trimestrais.",
   "meta.join.title": "Inscreve-te",
-  "meta.join.description": "Como entrar no Nova Finance Club: quem se pode candidatar, o que procura cada departamento, o processo de recrutamento e perguntas frequentes. Próximo recrutamento: Primavera 2027.",
+  "meta.join.description": "Entra no clube de finanças da NOVA FCT, Universidade NOVA de Lisboa: quem se pode candidatar, departamentos, recrutamento e FAQ. Próximo: {season} {year}.",
   "meta.partners.title": "Parcerias",
   "meta.partners.description": "Trabalha com o Nova Finance Club: chega aos estudantes de matemática, engenharia e dados da NOVA FCT através de eventos, desafios, recrutamento e visibilidade.",
   "nav.partners": "Parcerias",
