@@ -1,10 +1,12 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/components/json-ld";
 import { PageTransition } from "@/components/page-transition";
 import { translate } from "@/lib/i18n";
 import { langFrom, pageMetadata } from "@/lib/seo";
 import { departments, governanceUnits, siteConfig } from "@/lib/site-data";
+import { breadcrumbs, department, graph } from "@/lib/structured-data";
 import { DetailContent } from "./detail-content";
 
 type Props = PageProps<"/[lang]/departments/[slug]">;
@@ -46,12 +48,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function DepartmentDetailPage({ params }: Props) {
-  const { slug } = await params;
+  const { lang: raw, slug } = await params;
+  const lang = langFrom(raw);
   const found = findUnit(slug);
   if (!found) notFound();
+  const titleKey = found.kind === "department" ? `dept.${slug}.short` : `gov.${slug}.name`;
+  const crumbs = breadcrumbs(lang, [
+    [lang === "pt" ? "Departamentos" : "Departments", "/departments"],
+    [translate(lang, titleKey, shortName(found.unit.name)), `/departments/${slug}`],
+  ]);
 
   return (
     <PageTransition>
+      <JsonLd data={found.kind === "department" ? graph(department(found.unit, lang), crumbs) : graph(crumbs)} />
       <DetailContent found={found} />
     </PageTransition>
   );

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion-primitives";
 import { BracketWordmark } from "@/components/bracket-wordmark";
 import { PageHeader } from "@/components/page-header";
-import { departments, recruitment, siteConfig } from "@/lib/site-data";
+import { departments, joinFaqs, recruitment, siteConfig } from "@/lib/site-data";
 import { useLanguage, useT } from "@/lib/language";
 
 const departmentPitch: Record<string, { label: string; lookingFor: string[] }> = {
@@ -51,29 +51,6 @@ const process = [
   "Submit your application form",
   "Short interview with the department(s) of your choice",
   "Results and onboarding session",
-];
-
-const faqs = [
-  {
-    q: "Do I need a background in finance?",
-    a: "No. We look for genuine interest in finance, not prior experience. Quantitative Trading, for example, starts everyone from scratch with its Quant Crash Course.",
-  },
-  {
-    q: "Which courses and years can apply?",
-    a: "Any student at {institution}, from any course and any year: our members come from mathematics, engineering, computer science, biochemistry and data programmes.",
-  },
-  {
-    q: "Can I apply to more than one department?",
-    a: "Yes. You interview with the department(s) of your choice, so tell us which ones interest you.",
-  },
-  {
-    q: "How much time does it take?",
-    a: "Around {hours} hours a week, with peaks in weeks with events or deliverables.",
-  },
-  {
-    q: "When is the next recruitment?",
-    a: "In the {season} {year} semester. The dates will be announced here and on our Instagram and LinkedIn; leave your details above and we'll tell you when applications open.",
-  },
 ];
 
 function formatDate(iso: string, language: string) {
@@ -312,7 +289,7 @@ export function JoinContent() {
             </h2>
           </Reveal>
           <Reveal className="mt-10 divide-y border-y">
-            {faqs.map((faq, i) => (
+            {joinFaqs.map((faq, i) => (
               <details key={faq.q} className="group/faq py-1">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-heading text-lg font-bold tracking-normal [&::-webkit-details-marker]:hidden">
                   {t(`join.faq.${i}.q`, faq.q)}

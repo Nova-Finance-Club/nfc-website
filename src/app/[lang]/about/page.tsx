@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/components/json-ld";
 import { PageTransition } from "@/components/page-transition";
+import { aboutPage, breadcrumbs, graph, organization } from "@/lib/structured-data";
 import { langFrom, pageMetadata } from "@/lib/seo";
 import { memberDegrees, siteConfig } from "@/lib/site-data";
 import { AboutContent } from "./about-content";
@@ -18,9 +20,13 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">): 
   });
 }
 
-export default function Page() {
+export default async function Page({ params }: PageProps<"/[lang]/about">) {
+  const lang = langFrom((await params).lang);
   return (
     <PageTransition>
+      <JsonLd
+        data={graph(aboutPage(lang), organization(lang), breadcrumbs(lang, [[lang === "pt" ? "Sobre Nós" : "About", "/about"]]))}
+      />
       <AboutContent />
     </PageTransition>
   );

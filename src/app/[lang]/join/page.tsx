@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/components/json-ld";
 import { PageTransition } from "@/components/page-transition";
+import { breadcrumbs, graph, joinFaq } from "@/lib/structured-data";
 import { langFrom, pageMetadata } from "@/lib/seo";
 import { JoinContent } from "./join-content";
 
@@ -15,9 +17,11 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/join">): P
   });
 }
 
-export default function Page() {
+export default async function Page({ params }: PageProps<"/[lang]/join">) {
+  const lang = langFrom((await params).lang);
   return (
     <PageTransition>
+      <JsonLd data={graph(joinFaq(lang), breadcrumbs(lang, [[lang === "pt" ? "Inscreve-te" : "Join Us", "/join"]]))} />
       <JoinContent />
     </PageTransition>
   );

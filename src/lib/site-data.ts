@@ -968,6 +968,32 @@ export const nfcFund = {
 // Roll this over at the start of every cycle — an expired date on the Join
 // page is the most visible kind of staleness a club site can have. Dates
 // stay null until the Board sets them; the page then says "to be announced".
+// The Join page's FAQ. {institution}, {hours}, {season} and {year} are filled
+// in where it is shown (and in its FAQPage structured data); Portuguese under
+// join.faq.<i>.q / .a in translations-pt.ts.
+export const joinFaqs = [
+  {
+    q: "Do I need a background in finance?",
+    a: "No. We look for genuine interest in finance, not prior experience. Quantitative Trading, for example, starts everyone from scratch with its Quant Crash Course.",
+  },
+  {
+    q: "Which courses and years can apply?",
+    a: "Any student at {institution}, from any course and any year: our members come from mathematics, engineering, computer science, biochemistry and data programmes.",
+  },
+  {
+    q: "Can I apply to more than one department?",
+    a: "Yes. You interview with the department(s) of your choice, so tell us which ones interest you.",
+  },
+  {
+    q: "How much time does it take?",
+    a: "Around {hours} hours a week, with peaks in weeks with events or deliverables.",
+  },
+  {
+    q: "When is the next recruitment?",
+    a: "In the {season} {year} semester. The dates will be announced here and on our Instagram and LinkedIn; leave your details above and we'll tell you when applications open.",
+  },
+];
+
 export const recruitment = {
   open: false,
   season: "Spring",

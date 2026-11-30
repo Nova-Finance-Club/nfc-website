@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/components/json-ld";
 import { PageTransition } from "@/components/page-transition";
 import { absoluteUrl, langFrom, pageMetadata } from "@/lib/seo";
 import { everyArticle } from "@/lib/site-data";
+import { article as articleLd, breadcrumbs, graph } from "@/lib/structured-data";
 import { ArticleContent } from "./article-content";
 
 type Props = PageProps<"/[lang]/articles/[slug]">;
@@ -37,12 +39,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ArticlePage({ params }: Props) {
-  const { slug } = await params;
+  const { lang: raw, slug } = await params;
+  const lang = langFrom(raw);
   const article = everyArticle.find((a) => a.slug === slug);
   if (!article) notFound();
+  const listing: [string, string] = article.archived
+    ? [lang === "pt" ? "Arquivo" : "Archive", "/articles/archive"]
+    : [lang === "pt" ? "Artigos" : "Articles", "/articles"];
 
   return (
     <PageTransition>
+      <JsonLd
+        data={graph(articleLd(article, lang), breadcrumbs(lang, [listing, [article.title, `/articles/${slug}`]]))}
+      />
       <ArticleContent article={article} />
     </PageTransition>
   );
