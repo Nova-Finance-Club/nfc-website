@@ -574,6 +574,21 @@ export function articleCover(article: Article, language: string) {
 const allArticles: Article[] = ([
   {
     // Investments Department weekly report, published as a PDF in English.
+    slug: "markets-overview-4",
+    title: "Markets Overview No. 4: A Rebound on Shaky Ground",
+    department: "investment",
+    date: "2026-11-27",
+    pdf: "/articles/markets-overview-4-2026-11-27.pdf",
+    pdfLanguage: "en",
+    image: {
+      en: "/articles/rubrica-markets-overview-4-en.png",
+      pt: "/articles/rubrica-markets-overview-4-pt.png",
+    },
+    // From the report's own headline.
+    summary: "Stocks and commodities rebound as rates and the dollar hold firm: the week in capital markets.",
+    authors: ["José Seixas da Fonseca"],
+  },
+  {
     slug: "markets-overview-3",
     title: "Markets Overview No. 3: A Sea of Red",
     department: "investment",
