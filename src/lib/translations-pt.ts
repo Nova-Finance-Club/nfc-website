@@ -338,6 +338,7 @@ export const pt: Record<string, string> = {
   "article.zoomIn": "Aumentar",
   "article.zoomOut": "Diminuir",
   "article.pdfNote.en": "Publicado em inglês.",
+  "article.markets-overview-5.summary": "As ações de cibersegurança e o ouro disparam enquanto a aposta na IA tropeça: a semana nos mercados de capitais.",
   "article.markets-overview-4.summary": "As ações e as matérias-primas recuperam, enquanto os juros e o dólar se mantêm firmes: a semana nos mercados de capitais.",
   "article.markets-overview-3.summary":"Uma onda de vendas nas tecnológicas de IA arrasa as ações mundiais, enquanto as Treasuries sobem, o dólar fortalece-se e as matérias-primas caem: a semana nos mercados de capitais.",
   "article.markets-overview-2.summary": "As yields das obrigações disparam com o escândalo do CEO da Nvidia a abalar os mercados: a semana nos mercados de capitais.",

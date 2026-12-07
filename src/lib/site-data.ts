@@ -567,6 +567,18 @@ export function swayEmbedUrl(url: string | undefined) {
 const allArticles: Article[] = ([
   {
     // Investments Department weekly report, published as a PDF in English.
+    slug: "markets-overview-5",
+    title: "Markets Overview No. 5: Security Over Silicon",
+    department: "investment",
+    date: "2026-12-04",
+    pdf: "/articles/markets-overview-5-2026-12-04.pdf",
+    pdfLanguage: "en",
+    image: "/articles/rubrica-markets-overview-5-en.png",
+    // From the report's own headline.
+    summary: "Cyber stocks and gold rally as the AI trade stumbles: the week in capital markets.",
+    authors: ["Rodrigo Devesa"],
+  },
+  {
     slug: "markets-overview-4",
     title: "Markets Overview No. 4: A Rebound on Shaky Ground",
     department: "investment",
