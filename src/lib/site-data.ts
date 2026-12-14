@@ -567,6 +567,18 @@ export function swayEmbedUrl(url: string | undefined) {
 const allArticles: Article[] = ([
   {
     // Investments Department weekly report, published as a PDF in English.
+    slug: "markets-overview-6",
+    title: "Markets Overview No. 6: The Bill Comes Due",
+    department: "investment",
+    date: "2026-12-11",
+    pdf: "/articles/markets-overview-6-2026-12-11.pdf",
+    pdfLanguage: "en",
+    image: "/articles/rubrica-markets-overview-6-en.png",
+    // From the report's own headline.
+    summary: "AI funding fears sink stocks as oil falls 7.5%: the week in capital markets.",
+    authors: ["Rodrigo Devesa", "José Faria"],
+  },
+  {
     slug: "markets-overview-5",
     title: "Markets Overview No. 5: Security Over Silicon",
     department: "investment",
