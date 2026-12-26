@@ -566,6 +566,20 @@ export function swayEmbedUrl(url: string | undefined) {
 
 const allArticles: Article[] = ([
   {
+    // Personal Finance carousel on the ECB Governing Council meeting,
+    // published as a PDF in English. No byline on the document.
+    slug: "bce-novidades-2",
+    title: "BCE: What's New? The ECB Governing Council of 17 December 2026",
+    department: "personal-finance",
+    date: "2026-12-17",
+    pdf: "/articles/ecb-whats-new-2026-12-17-en.pdf",
+    pdfLanguage: "en",
+    image: "/articles/rubrica-ecb-whats-new-2-en.png",
+    // From the carousel's own text.
+    summary:
+      "The ECB raised its three key interest rates by 25 basis points, taking the deposit facility rate to 2.75%. What came out of the latest Governing Council meeting.",
+  },
+  {
     // Investments Department weekly report, published as a PDF in English.
     slug: "markets-overview-6",
     title: "Markets Overview No. 6: The Bill Comes Due",

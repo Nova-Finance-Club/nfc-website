@@ -338,6 +338,7 @@ export const pt: Record<string, string> = {
   "article.zoomIn": "Aumentar",
   "article.zoomOut": "Diminuir",
   "article.pdfNote.en": "Publicado em inglês.",
+  "article.bce-novidades-2.summary": "O BCE subiu as suas três taxas de juro diretoras em 25 pontos base, levando a taxa da facilidade de depósito para 2,75%. O que saiu da última reunião do Conselho do BCE.",
   "article.markets-overview-6.summary": "O receio com o financiamento da IA afunda as ações e o petróleo cai 7,5%: a semana nos mercados de capitais.",
   "article.markets-overview-5.summary": "As ações de cibersegurança e o ouro disparam enquanto a aposta na IA tropeça: a semana nos mercados de capitais.",
   "article.markets-overview-4.summary": "As ações e as matérias-primas recuperam, enquanto os juros e o dólar se mantêm firmes: a semana nos mercados de capitais.",
