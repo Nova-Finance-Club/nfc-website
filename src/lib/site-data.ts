@@ -542,6 +542,9 @@ export type Article = {
   // was published in, noted on the page for visitors reading the other one.
   pdf?: string;
   pdfLanguage?: "en" | "pt";
+  // A Portuguese edition of the same report, when there is one: shown on
+  // the Portuguese page in place of `pdf`. Read both through articlePdf().
+  pdfPt?: string;
   // Cover: the series' official cover image, the English one, shown in
   // both languages (like the title).
   image: string;
@@ -555,6 +558,12 @@ export type Article = {
   // main Articles list and the home page.
   archived?: boolean;
 };
+
+// The PDF to show on a page in `lang`, and the language it is written in.
+export function articlePdf(a: Article, lang: "en" | "pt") {
+  if (lang === "pt" && a.pdfPt) return { src: a.pdfPt, language: "pt" as const };
+  return a.pdf ? { src: a.pdf, language: a.pdfLanguage } : null;
+}
 
 // Sway's embeddable player for a published Sway link:
 // https://sway.cloud.microsoft/<id> -> https://sway.cloud.microsoft/s/<id>/embed
@@ -574,6 +583,7 @@ const allArticles: Article[] = ([
     date: "2026-12-17",
     pdf: "/articles/ecb-whats-new-2026-12-17-en.pdf",
     pdfLanguage: "en",
+    pdfPt: "/articles/ecb-whats-new-2026-12-17-pt.pdf",
     image: "/articles/rubrica-ecb-whats-new-2-en.png",
     // From the carousel's own text.
     summary:

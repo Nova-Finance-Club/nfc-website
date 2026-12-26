@@ -19,6 +19,7 @@ import {
   missionStatement,
   recruitment,
   siteConfig,
+  articlePdf,
   type Article,
   type Department,
 } from "@/lib/site-data";
@@ -211,7 +212,8 @@ export function article(a: Article, lang: Language): Node {
   const series = SERIES[a.slug.replace(/-\d+$/, "")];
   // The language of the piece itself: PDFs say so, Sway presentations are in
   // Portuguese, image posts come in the page's language.
-  const workLanguage = a.pdfLanguage ? (a.pdfLanguage === "pt" ? "pt-PT" : "en") : a.url ? "pt-PT" : inLanguage(lang);
+  const pdf = articlePdf(a, lang);
+  const workLanguage = pdf?.language ? (pdf.language === "pt" ? "pt-PT" : "en") : a.url ? "pt-PT" : inLanguage(lang);
   return {
     "@type": "Article",
     "@id": `${url}#article`,
@@ -227,8 +229,8 @@ export function article(a: Article, lang: Language): Node {
     publisher: organizationRef(),
     ...(dept ? { articleSection: dept.name, sourceOrganization: { "@id": departmentId(dept.slug) } } : {}),
     ...(series ? { isPartOf: { "@type": "CreativeWorkSeries", name: series, publisher: { "@id": ORGANIZATION_ID } } } : {}),
-    ...(a.pdf
-      ? { associatedMedia: { "@type": "MediaObject", contentUrl: absoluteUrl(a.pdf), encodingFormat: "application/pdf" } }
+    ...(pdf
+      ? { associatedMedia: { "@type": "MediaObject", contentUrl: absoluteUrl(pdf.src), encodingFormat: "application/pdf" } }
       : {}),
     ...(a.url ? { sameAs: a.url } : {}),
     isAccessibleForFree: true,

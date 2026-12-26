@@ -11,6 +11,7 @@ import { Reveal } from "@/components/motion-primitives";
 import { SharedElement } from "@/components/page-transition";
 import {
   archivedArticles,
+  articlePdf,
   articles,
   departments,
   memberFaceCenter,
@@ -86,10 +87,12 @@ export function ArticleContent({ article }: { article: Article }) {
   const sway = useSwayFocus();
   // Image posts: the version in the visitor's language, shown and downloadable.
   const postSrc = article.post ? (language === "pt" ? article.post.pt : article.post.en) : null;
-  // PDF reports are published in one language; say so to readers of the other.
+  // PDF reports: the edition in the visitor's language when there is one;
+  // otherwise say which language it was published in.
+  const pdf = articlePdf(article, language);
   const pdfNote =
-    article.pdf && article.pdfLanguage && article.pdfLanguage !== language
-      ? t(`article.pdfNote.${article.pdfLanguage}`, article.pdfLanguage === "pt" ? "Published in Portuguese." : "Published in English.")
+    pdf?.language && pdf.language !== language
+      ? t(`article.pdfNote.${pdf.language}`, pdf.language === "pt" ? "Published in Portuguese." : "Published in English.")
       : null;
   return (
     <article>
@@ -158,11 +161,11 @@ export function ArticleContent({ article }: { article: Article }) {
                   </Button>
                 </div>
               )}
-              {article.pdf && (
+              {pdf && (
                 <div className="mt-7 flex flex-wrap items-center gap-3">
                   <Button
                     nativeButton={false}
-                    render={<a href={article.pdf} target="_blank" rel="noopener noreferrer" />}
+                    render={<a href={pdf.src} target="_blank" rel="noopener noreferrer" />}
                     className="group"
                   >
                     {t("article.openPdf", "Open the PDF")}
@@ -171,7 +174,7 @@ export function ArticleContent({ article }: { article: Article }) {
                   <Button
                     nativeButton={false}
                     variant="outline"
-                    render={<a href={article.pdf} download={`NFC - ${title}.pdf`} />}
+                    render={<a href={pdf.src} download={`NFC - ${title}.pdf`} />}
                     className="group"
                   >
                     <Download className="size-4 transition-transform group-hover:translate-y-0.5" />
@@ -263,9 +266,9 @@ export function ArticleContent({ article }: { article: Article }) {
 
       {/* Drawn by the site itself rather than the browser's PDF viewer,
           so it reads the same on phones, which don't show PDFs inline. */}
-      {article.pdf && (
+      {pdf && (
         <section className="mx-auto max-w-7xl px-6 py-12">
-          <PdfFlipbook src={article.pdf} title={title} />
+          <PdfFlipbook key={pdf.src} src={pdf.src} title={title} />
         </section>
       )}
 
