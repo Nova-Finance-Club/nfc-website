@@ -52,13 +52,12 @@ const workedWith: Collaboration[] = [
     logo: { src: "/partners/bnp-paribas.png", width: 1086, height: 240 },
     what: "We took part in the 2nd edition of the Five Squared Challenge, organised by BNP Paribas Global Markets Portugal, and visited the Global Markets Portugal office.",
   },
-  {
-    // Date not recorded yet.
-    key: "magentakoncept",
-    name: "Magentakoncept",
-    logo: { src: "/partners/magentakoncept.png", width: 450, height: 190 },
-    what: "Worked with us on TRADATHON, our internal algorithmic cryptocurrency trading competition.",
-  },
+  // Magentakoncept (TRADATHON) is held back until TRADATHON starts. To bring
+  // it back, add this entry in date order; the logo
+  // (/partners/magentakoncept.png, 450×190) and the PT text
+  // (partners.worked.magentakoncept) are still in place:
+  //   key: "magentakoncept", name: "Magentakoncept",
+  //   what: "Worked with us on TRADATHON, our internal algorithmic cryptocurrency trading competition."
   {
     // May 2025
     key: "doutor-financas",
