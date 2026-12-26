@@ -12,10 +12,6 @@ export const languages = ["en", "pt"] as const;
 export type Language = (typeof languages)[number];
 export const defaultLanguage: Language = "en";
 
-// Remembers an explicit choice made with the language toggle, so proxy.ts
-// can send a returning Portuguese reader straight to /pt.
-export const LANGUAGE_COOKIE = "nfc-lang";
-
 export function isLanguage(value: string): value is Language {
   return (languages as readonly string[]).includes(value);
 }

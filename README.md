@@ -42,7 +42,7 @@ Pages live under `src/app/[lang]/` (see *Languages* below); almost all copy and 
 ## Languages
 
 - English is served at the root (`/about`), Portuguese under `/pt` (`/pt/about`). Both are prerendered, so search engines index both.
-- Every page sits in `src/app/[lang]/`. `src/proxy.ts` invisibly rewrites unprefixed URLs to the English tree, redirects a hand-typed `/en/...` to the clean URL, and sends a reader who picked PT on the toggle (cookie `nfc-lang`) to `/pt`.
+- Every page sits in `src/app/[lang]/`. `src/proxy.ts` invisibly rewrites unprefixed URLs to the English tree and redirects a hand-typed `/en/...` to the clean URL. The site always opens in English; Portuguese is only reached through a `/pt` URL (the toggle or a shared link), and no language choice is remembered.
 - Internal links: import `Link` from `@/components/locale-link`, not `next/link` — it adds `/pt` when needed.
 - Copy: write English inline with `t("some.key", "English text")` and add the Portuguese under the same key in `translations-pt.ts`.
 

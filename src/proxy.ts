@@ -6,11 +6,10 @@ import { NextResponse, type NextRequest } from "next/server";
 //
 // - "/en/..." typed by hand redirects to the unprefixed URL (one canonical
 //   address per page).
-// - A reader who picked Portuguese with the toggle (cookie "nfc-lang=pt")
-//   is sent to the /pt version of an English URL. Crawlers carry no cookie,
-//   so both languages stay indexable.
-const LANGUAGE_COOKIE = "nfc-lang";
-
+// - Unprefixed URLs are always English: the site opens in English for
+//   everyone, and Portuguese is only ever reached through a /pt URL (the
+//   toggle, or a shared /pt link). An "nfc-lang" cookie left by an older
+//   version of the toggle is ignored.
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
@@ -22,12 +21,6 @@ export function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = pathname.slice(3) || "/";
     return NextResponse.redirect(url, 308);
-  }
-
-  if (request.cookies.get(LANGUAGE_COOKIE)?.value === "pt") {
-    const url = request.nextUrl.clone();
-    url.pathname = pathname === "/" ? "/pt" : `/pt${pathname}`;
-    return NextResponse.redirect(url);
   }
 
   const url = request.nextUrl.clone();

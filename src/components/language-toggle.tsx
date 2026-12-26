@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 
-import { LANGUAGE_COOKIE, localizePath, stripLanguage, type Language } from "@/lib/i18n";
+import { localizePath, stripLanguage, type Language } from "@/lib/i18n";
 import { useLanguage, useT } from "@/lib/language";
 import { cn } from "@/lib/utils";
 
@@ -10,11 +10,8 @@ import { cn } from "@/lib/utils";
 // a click anywhere on it — on "EN", on "PT" or between them — goes to the
 // other language; the two labels only show which one is active. A plain
 // <a> (full page load), because the two languages are separate prerendered
-// trees with their own <html lang>. The choice is remembered in a cookie so
-// src/proxy.ts can send a returning reader to the same language.
-function rememberLanguage(next: Language) {
-  document.cookie = `${LANGUAGE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
-}
+// trees with their own <html lang>. Nothing is remembered: the site always
+// opens in English, and Portuguese lives only under /pt.
 
 export function LanguageToggle({ className }: { className?: string }) {
   const { language } = useLanguage();
@@ -38,7 +35,6 @@ export function LanguageToggle({ className }: { className?: string }) {
     <a
       href={localizePath(next, base)}
       hrefLang={next === "pt" ? "pt-PT" : "en"}
-      onClick={() => rememberLanguage(next)}
       aria-label={
         next === "pt"
           ? t("language.switchToPt", "Mudar para português")
